@@ -1,8 +1,8 @@
 {
   "name": "Yupeng Lu",
   "role": "AI agent & backend engineer",
-  "dateModified": "2026-10-13",
-  "status": "Part-time contract · ~20 h/week · Diamond Bar, California (PT) · US Permanent Resident",
+  "dateModified": "2026-11-30",
+  "status": "Open to full-time and contract (~20 h/week) · Bay Area relocation · Diamond Bar, CA · US Permanent Resident",
   "summary": "AI agent & backend engineer — I build agent workflows and the backend systems that run them.",
   "experienceNote": "Baidu (MeDo) is the primary role; the Quant Trading Systems Venture is a concurrent engineering role.",
   "focus": "Agent tool use & context · streaming & real-time voice · billing & event processing · end-to-end testing · TypeScript / Node.js · Python · Java / Spring Boot · PostgreSQL / MySQL · Linux / AWS / Kubernetes",
@@ -36,7 +36,7 @@
   "primaryActions": [
     { "id": "email", "label": "Email", "note": "Write", "href": "mailto:yplmicro@gmail.com" },
     { "id": "resume", "label": "Resume", "note": "PDF", "href": "/resume.pdf" },
-    { "id": "linkedin", "label": "LinkedIn", "note": "Profile", "href": "https://www.linkedin.com/in/yupeng-lu-845a0b411" },
+    { "id": "linkedin", "label": "LinkedIn", "note": "Restricted", "href": "https://www.linkedin.com/in/yupeng-lu-845a0b411" },
     { "id": "github", "label": "GitHub", "note": "BrickerP", "href": "https://github.com/BrickerP" }
   ],
   "identity": {
@@ -128,7 +128,7 @@
     },
     {
       "school": "The Ohio State University",
-      "detail": "B.A. Physics · GPA 3.84 · Dean's List"
+      "detail": "B.A. Physics · 2021 · GPA 3.84 · Dean's List"
     }
   ]
 }

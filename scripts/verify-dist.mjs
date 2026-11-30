@@ -67,16 +67,18 @@ assert.match(film, /"@type"\s*:\s*"CreativeWork"/, 'dist film CreativeWork JSON-
 assert.match(film, /<script\b[^>]*type=["']module["'][^>]*src=["'](?:\.\.\/|\/)assets\/[^"']+\.js["']/i, 'dist film must load the built runtime bundle');
 
 const hire = await read('hire/index.html');
-assert.match(hire, /name=["']robots["'][^>]*content=["']noindex,follow["']/i, 'dist hire robots');
-assert.match(hire, /<link\b[^>]*rel=["']canonical["'][^>]*href=["']https:\/\/brickerp\.github\.io\/#contact["']/i, 'dist hire canonical');
-assert.match(hire, /property=["']og:url["'][^>]*content=["']https:\/\/brickerp\.github\.io\/#contact["']/i, 'dist hire og:url');
-assert.match(hire, /property=["']og:title["'][^>]*content=["']Yupeng Lu — AI agent &amp; backend engineer["']/i, 'dist hire og:title must match the homepage');
-assert.match(hire, /property=["']og:image["'][^>]*content=["']https:\/\/brickerp\.github\.io\/profile-preview\.png["']/i, 'dist hire og:image must match the homepage');
-assert.match(hire, /name=["']twitter:title["'][^>]*content=["']Yupeng Lu — AI agent &amp; backend engineer["']/i, 'dist hire twitter:title must match the homepage');
-assert.match(hire, /http-equiv=["']refresh["'][^>]*content=["']0; url=https:\/\/brickerp\.github\.io\/#contact["']/i, 'dist hire must redirect to /#contact');
-assert.match(hire, /location\.replace\(["']https:\/\/brickerp\.github\.io\/#contact["']\)/, 'dist hire must replace the location with /#contact');
-assert.doesNotMatch(hire, /hire/i, 'dist hire must not say Hire or point at /hire/');
-assert.doesNotMatch(visibleText(hire), /I take agents from demo to production|overlaps my employer/i, 'dist hire must not keep a visible marketing page');
+assert.match(hire, /name=["']robots["'][^>]*content=["']index,follow["']/i, 'dist hire robots');
+assert.match(hire, /<link\b[^>]*rel=["']canonical["'][^>]*href=["']https:\/\/brickerp\.github\.io\/hire\/["']/i, 'dist hire canonical');
+assert.match(hire, /property=["']og:url["'][^>]*content=["']https:\/\/brickerp\.github\.io\/hire\/["']/i, 'dist hire og:url');
+assert.match(hire, /property=["']og:image["'][^>]*content=["']https:\/\/brickerp\.github\.io\/hire\/og\.png["']/i, 'dist hire og:image');
+assert.match(hire, /name=["']twitter:image["'][^>]*content=["']https:\/\/brickerp\.github\.io\/hire\/og\.png["']/i, 'dist hire twitter:image');
+assert.doesNotMatch(hire, /noindex/i, 'dist hire must be indexable');
+assert.doesNotMatch(hire, /http-equiv=["']refresh["']/i, 'dist hire must not redirect');
+assert.doesNotMatch(hire, /location\.replace\(/, 'dist hire must not script-redirect');
+assert.match(hire, /US Permanent Resident/, 'dist hire must state work authorization');
+assert.match(hire, /currently restricted, please use this page or email/, 'dist hire must mark LinkedIn restricted');
+assert.doesNotMatch(hire, /tel:/i, 'dist hire must not publish a phone number');
+assert.match(home, /href=["']\/hire\/["']/i, 'dist landing must link the recruiter page');
 
 const about = await read('about/index.html');
 assert.match(about, /<link\b[^>]*rel=["']canonical["'][^>]*href=["']https:\/\/brickerp\.github\.io\/about\/["']/i, 'dist about canonical');
@@ -105,7 +107,7 @@ assert.match(redirect, /http-equiv=["']refresh["'][^>]*content=["']0; url=https:
 assert.doesNotMatch(film, /name=["']robots["']/i, 'film page must be indexable, not a redirect stub');
 assert.doesNotMatch(film, /http-equiv=["']refresh["']/i, 'film page must not redirect');
 
-for (const image of ['social-preview.png', 'profile-preview.png']) {
+for (const image of ['social-preview.png', 'profile-preview.png', 'hire/og.png']) {
   assertPng(await readFile(path.join(DIST, image)), `dist/${image}`);
 }
 for (const variant of RESUME_VARIANTS) {
@@ -119,8 +121,8 @@ if (HTTP_ORIGIN) {
     {
       pathname: '/hire/',
       type: /^text\/html\b/i,
-      body: /noindex,follow[\s\S]*og:title[\s\S]*Yupeng Lu — AI agent[\s\S]*url=https:\/\/brickerp\.github\.io\/#contact/,
-      absent: /hire/i,
+      body: /index,follow[\s\S]*https:\/\/brickerp\.github\.io\/hire\/[\s\S]*\/hire\/og\.png[\s\S]*US Permanent Resident/,
+      absent: /noindex|http-equiv=["']refresh["']|tel:/i,
     },
     { pathname: '/about/', type: /^text\/html\b/i, body: /profile-preview\.png/ },
     { pathname: '/work/quant/', type: /^text\/html\b/i, body: /"TechArticle"[\s\S]*Cron removed/ },

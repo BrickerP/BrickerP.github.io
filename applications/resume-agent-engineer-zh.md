@@ -2,7 +2,7 @@
 
 **AI Agent / 后端工程师**
 
-[yplmicro@gmail.com](mailto:yplmicro@gmail.com) · [GitHub](https://github.com/BrickerP) · [LinkedIn](https://www.linkedin.com/in/yupeng-lu-845a0b411/)
+[yplmicro@gmail.com](mailto:yplmicro@gmail.com) · [GitHub](https://github.com/BrickerP) · [LinkedIn](https://www.linkedin.com/in/yupeng-lu-845a0b411/)（目前受限，请发邮件）
 
 使用 TypeScript/Node.js、Python 和 Java 开发生产系统。工作覆盖 Agent 工具调用与流式执行、实时语音、计费系统、自动化测试和云上故障处理。
 
@@ -63,9 +63,9 @@ MeDo 是通过 AI 生成、部署和托管应用的平台。负责海外计费�
 
 ## 教育背景
 
-**波士顿大学** · 数学金融与金融科技硕士 · GPA 3.78
+**波士顿大学** · 数学金融与金融科技硕士 · 2023年1月 · GPA 3.78
 
-**俄亥俄州立大学** · 物理学学士 · GPA 3.84
+**俄亥俄州立大学** · 物理学学士 · 2021年 · GPA 3.84
 
 ## 公开作品
 
