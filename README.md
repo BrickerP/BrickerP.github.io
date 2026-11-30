@@ -2,7 +2,7 @@
 
 Personal site of Yupeng Lu, AI agent & backend engineer. The root `/` is a static
 landing page (positioning, proof, `/hire/`); `/about/` is the printed programme;
-`/work/quant/` holds technical sheet № 01; `/work/quant/architecture/` holds era diagrams Fig.01–06; `/hire/` sells part-time contract work.
+`/work/quant/` holds technical sheet № 01; `/work/quant/architecture/` holds era diagrams Fig.01–06; `/hire/` is the standalone recruiter page (full-time and part-time / contract).
 The film below lives at `/beijing-loop/`.
 
 ## BEIJING / 北京 — ENDLESS SECOND RING

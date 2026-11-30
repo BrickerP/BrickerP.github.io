@@ -150,6 +150,7 @@ const actionMarkup = controlsSource.match(
 const publicProfile = await readPublicProfile();
 await assertAboutIsGenerated();
 assertPageMetadata(rootHtml, 'index.html', `${SITE_ORIGIN}/`, 'profile-preview.png');
+assertPageMetadata(hireHtml, 'public/hire/index.html', `${SITE_ORIGIN}/hire/`, 'hire/og.png');
 assertPageMetadata(filmHtml, 'beijing-loop/index.html', `${SITE_ORIGIN}/beijing-loop/`, 'social-preview.png');
 assertPageMetadata(aboutHtml, 'public/about/index.html', `${SITE_ORIGIN}/about/`, 'profile-preview.png');
 assertPageMetadata(sheetHtml, 'public/work/quant/index.html', `${SITE_ORIGIN}/work/quant/`, 'profile-preview.png');
@@ -182,33 +183,36 @@ for (const file of ['src/content/resume.html', 'src/content/resume-1p.html']) {
     `${file}: headline must state the engineering role`,
   );
 }
-const HIRE_TARGET = `${SITE_ORIGIN}/#contact`;
-function documentTitle(html) {
-  return decodeHtml(html.match(/<title>([^<]*)<\/title>/i)?.[1] ?? '');
-}
-assert.equal(meta(hireHtml, 'name', 'robots')?.replace(/\s/g, ''), 'noindex,follow', 'hire: redirect must stay out of the index');
-assert.match(hireHtml, new RegExp(`<link\\b[^>]*rel=["']canonical["'][^>]*href=["']${escapeRegExp(HIRE_TARGET)}["']`, 'i'), 'hire: canonical must be /#contact');
-assert.equal(meta(hireHtml, 'property', 'og:url'), HIRE_TARGET, 'hire: og:url must be /#contact, not /hire/');
-assert.equal(meta(hireHtml, 'http-equiv', 'refresh'), `0; url=${HIRE_TARGET}`, 'hire: must meta-refresh to /#contact');
-assert.match(hireHtml, /location\.replace\(["']https:\/\/brickerp\.github\.io\/#contact["']\)/, 'hire: must replace the location with /#contact');
-assert.match(hireHtml, /href=["']https:\/\/brickerp\.github\.io\/#contact["']/i, 'hire: must link /#contact');
-assert.equal(documentTitle(hireHtml), documentTitle(rootHtml), 'hire: title must match the homepage contact story');
-assert.equal(meta(hireHtml, 'name', 'description'), meta(rootHtml, 'name', 'description'), 'hire: description must match the homepage');
-for (const [key, name] of [
-  ['property', 'og:title'],
-  ['property', 'og:description'],
-  ['property', 'og:image'],
-  ['property', 'og:image:alt'],
-  ['name', 'twitter:card'],
-  ['name', 'twitter:title'],
-  ['name', 'twitter:description'],
-  ['name', 'twitter:image'],
-  ['name', 'twitter:image:alt'],
+const HIRE_URL = `${SITE_ORIGIN}/hire/`;
+assert.equal(meta(hireHtml, 'name', 'robots')?.replace(/\s/g, ''), 'index,follow', 'hire: recruiter page must be indexable');
+assert.equal(meta(hireHtml, 'http-equiv', 'refresh'), undefined, 'hire: must not meta-refresh');
+assert.doesNotMatch(hireHtml, /location\.replace\(/, 'hire: must not script-redirect');
+assert.equal(meta(hireHtml, 'property', 'og:image'), `${HIRE_URL}og.png`, 'hire: og:image must be the recruiter card');
+assert.equal(meta(hireHtml, 'name', 'twitter:image'), `${HIRE_URL}og.png`, 'hire: twitter:image must be the recruiter card');
+assert.match(meta(hireHtml, 'property', 'og:image:alt') ?? '', /US Permanent Resident/, 'hire: og:image:alt must identify work authorization');
+const hireBody = visibleText(hireHtml.slice(hireHtml.indexOf('<body')));
+for (const fact of [
+  'Software Engineer, Baidu (MeDo)',
+  'Open to full-time',
+  'San Francisco Bay Area',
+  'US Permanent Resident',
+  'yplmicro@gmail.com',
+  'currently restricted, please use this page or email',
+  'Boston University',
+  'Jan 2023',
+  'The Ohio State University',
+  '2021',
+  '1,577',
+  '1,040',
+  '41 MCP tools',
+  '19 repositories',
+  '600+',
 ]) {
-  assert.equal(meta(hireHtml, key, name), meta(rootHtml, key, name), `hire: ${name} must match the homepage`);
+  assert.ok(hireBody.includes(fact), `hire: missing “${fact}”`);
 }
-assert.doesNotMatch(hireHtml, /hire/i, 'hire: head and body must not say Hire or point at /hire/');
-assert.doesNotMatch(visibleText(hireHtml), /I take agents from demo to production|overlaps my employer|Part-time \/ contract/i, 'hire: must not keep a visible marketing page');
+assert.doesNotMatch(hireBody, /—|--/, 'hire: recruiter copy must not use an em dash or a double hyphen');
+assert.doesNotMatch(hireHtml, /tel:/i, 'hire: must not publish a phone number');
+assert.doesNotMatch(hireBody, /(?:\+1[\s.-]?)?(?:\(\d{3}\)|\d{3})[\s.-]\d{3}[\s.-]\d{4}/, 'hire: must not publish a phone number');
 assert.match(rootHtml, /id=["']contact["']/i, 'index.html: #contact must stay on the homepage');
 assert.match(rootHtml, /overlaps my employer['’]s product/i, 'index.html: #contact must keep the employer no-overlap boundary');
 assert.match(rootHtml, /<a\b[^>]*href=["'](?:\/hire\/|#contact)["']/i, 'index.html: landing must reach Contact (/#contact or /hire/)');
@@ -628,7 +632,11 @@ for (const [, href, label] of rootHtml.matchAll(/<a\b[^>]*href=["']([^"']+)["'][
 }
 assert.match(rootHtml, /<h3><a href="https:\/\/github\.com\/cookiy-ai\/user-research-skill">/, 'index.html: the Cookiy entry must open user-research-skill, its most-starred public repository');
 assert.doesNotMatch(rootHtml, /npmjs\.com\/package\/cookiy/, 'index.html: the Cookiy entry must not stop at a package page');
-assert.doesNotMatch(rootHtml, /href=["']\/hire\/["']/, 'index.html: /hire/ only redirects back to #contact and must not be linked from the homepage');
+assert.match(rootHtml, /<a\b[^>]*class=["']nav__cta["'][^>]*href=["']\/hire\/["']/i, 'index.html: the nav Contact link must open /hire/');
+assert.match(rootHtml, /<a\b[^>]*class=["']btn["'][^>]*href=["']\/hire\/["']/i, 'index.html: the hero Contact link must open /hire/');
+assert.match(rootHtml, /full-time/i, 'index.html: availability must include full-time');
+assert.doesNotMatch(rootHtml, /Open to part-time \/ contract/, 'index.html: availability must not be part-time only');
+assert.match(rootHtml, /currently restricted, please use/i, 'index.html: LinkedIn must be marked restricted');
 assert.doesNotMatch(rootHtml, /open-ledger|ledger-mcp/, 'index.html: the retired ledger Workers must not be linked from the homepage');
 assert.match(
   rootHtml,
@@ -747,7 +755,7 @@ for (const [id, file, shortsha] of eraFigures) {
 const sitemap = await text('public/sitemap.xml');
 assert.match(sitemap, /<loc>https:\/\/brickerp\.github\.io\/<\/loc>/, 'sitemap: root URL missing');
 assert.match(sitemap, /<loc>https:\/\/brickerp\.github\.io\/about\/<\/loc>/, 'sitemap: about URL missing');
-assert.doesNotMatch(sitemap, /\/hire\//, 'sitemap: /hire/ is a compatibility redirect and must not be indexed');
+assert.match(sitemap, /<loc>https:\/\/brickerp\.github\.io\/hire\/<\/loc>/, 'sitemap: hire URL missing');
 assert.match(sitemap, /<loc>https:\/\/brickerp\.github\.io\/work\/quant\/<\/loc>/, 'sitemap: technical sheet URL missing');
 assert.match(sitemap, /<loc>https:\/\/brickerp\.github\.io\/work\/quant\/architecture\/<\/loc>/, 'sitemap: architecture hub URL missing');
 assert.match(sitemap, /<loc>https:\/\/brickerp\.github\.io\/beijing-loop\/<\/loc>/, 'sitemap: film URL missing');
@@ -798,7 +806,7 @@ for (const file of publicFiles.filter((entry) => entry.endsWith('.html'))) {
   await assertLocalReferences(await readFile(file, 'utf8'), relative);
 }
 
-for (const previewName of ['social-preview.png', 'profile-preview.png']) {
+for (const previewName of ['social-preview.png', 'profile-preview.png', 'hire/og.png']) {
   const preview = await readFile(path.join(ROOT, 'public', previewName)).catch(() => {
     throw new Error(`public/${previewName}: missing approved 1200×630 capture`);
   });

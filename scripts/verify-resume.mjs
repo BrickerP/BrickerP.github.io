@@ -9,7 +9,7 @@ export const FULL_RESUME = {
   lang: 'en-US',
   title: 'Yupeng Lu - AI Agent & Backend Engineer',
   pages: 2,
-  sha256: 'b5a1f66dc995f948a8012c57c4fb5a5958a463475ce67f00313a049cb1a9c719',
+  sha256: 'c8484abf6b441900e02886159e43480ba659c90f2e1a344d8c19fb2759eb5248',
 };
 export const ONE_PAGE_RESUME = {
   id: 'one-page',
@@ -18,7 +18,7 @@ export const ONE_PAGE_RESUME = {
   lang: 'en-US',
   title: 'Yupeng Lu - AI Agent & Backend Engineer',
   pages: 1,
-  sha256: '95273ae55f30950584d8021c419e37c68f71ddd6b364cc3af7abc202dbdb9d54',
+  sha256: '5c96dd457dc1d0206f73007d3f055adf17a1f8bad07f7549f1c0b39cd998012d',
 };
 export const ZH_RESUME = {
   id: 'zh',
@@ -27,7 +27,7 @@ export const ZH_RESUME = {
   lang: 'zh-CN',
   title: 'Yupeng Lu - AI Agent & Backend Engineer - Chinese resume',
   pages: 1,
-  sha256: 'f6d10fe9fa5e113c40b86707ee94e25f280139b366a06c7e9a9127e479584501',
+  sha256: 'f392ab3acb557f5310c162122a19bd334f8c2c7a68c9c3c2b2b5aca4a123d166',
 };
 export const RESUME_VARIANTS = [FULL_RESUME, ONE_PAGE_RESUME, ZH_RESUME];
 
@@ -219,9 +219,12 @@ function periods(html) {
   return found;
 }
 
-/** Digit runs in the resume body (not the header, where a phone number may go) outside dates. */
+/** Digit runs in the resume body (not the header, where a phone number may go) outside dates and graduation years. */
 function numberRuns(html) {
-  const text = bodyText(html.replace(/<header[\s\S]*?<\/header>/, '')).replace(/\b[A-Z][a-z]{2} \d{4}\b/g, ' ').replace(/\d{4}年(?:\d{1,2}月)?/g, ' ');
+  const text = bodyText(html.replace(/<header[\s\S]*?<\/header>/, ''))
+    .replace(/\b[A-Z][a-z]{2} \d{4}\b/g, ' ')
+    .replace(/\d{4}年(?:\d{1,2}月)?/g, ' ')
+    .replace(/\b(?:19|20)\d{2}\b/g, ' ');
   return new Set(text.match(/\d+(?:[.,]\d+)*/g) ?? []);
 }
 

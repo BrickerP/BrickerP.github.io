@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <style>
+    @font-face { font-family: "Notebook Serif"; src: url("../../public/fonts/serif-400.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Notebook Serif"; src: url("../../public/fonts/serif-600.woff2") format("woff2"); font-weight: 600; }
+    @font-face { font-family: "Notebook Mono"; src: url("../../public/fonts/mono-400.woff2") format("woff2"); font-weight: 400; }
+    text { font-family: "Notebook Serif", Georgia, "Iowan Old Style", serif; }
+  </style>
+  <rect width="1200" height="630" fill="#F6F1E4"/>
+  <rect width="18" height="630" fill="#C2412D"/>
+  <text x="72" y="168" fill="#5F6670" font-family="Notebook Mono, ui-monospace, monospace" font-size="22" letter-spacing="3.2">BRICKERP.GITHUB.IO/HIRE</text>
+  <text x="72" y="268" fill="#1F3A5F" font-size="84" font-weight="600">Yupeng Lu</text>
+  <text x="72" y="348" fill="#1F3A5F" font-size="36">AI Agent &amp; Backend Engineer, Baidu (MeDo)</text>
+  <text x="72" y="448" fill="#C2412D" font-size="32" font-weight="600">Open to full-time &amp; contract</text>
+  <text x="72" y="508" fill="#1F3A5F" font-size="32">US Permanent Resident</text>
+</svg>

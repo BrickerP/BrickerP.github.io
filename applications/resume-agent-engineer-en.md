@@ -4,7 +4,7 @@
 
 US Permanent Resident · No sponsorship required
 
-[yplmicro@gmail.com](mailto:yplmicro@gmail.com) · [GitHub](https://github.com/BrickerP) · [LinkedIn](https://www.linkedin.com/in/yupeng-lu-845a0b411/)
+[yplmicro@gmail.com](mailto:yplmicro@gmail.com) · [GitHub](https://github.com/BrickerP) · [LinkedIn](https://www.linkedin.com/in/yupeng-lu-845a0b411/) (currently restricted)
 
 Build production systems in TypeScript/Node.js, Python, and Java, spanning agent tool use and streaming execution, real-time voice, billing, automated testing, and cloud operations.
 
@@ -65,9 +65,9 @@ Apr 2026 – Present · Concurrent project
 
 ## Education
 
-**Boston University** · M.S. Mathematical Finance & FinTech · GPA 3.78
+**Boston University** · M.S. Mathematical Finance & FinTech · Jan 2023 · GPA 3.78
 
-**The Ohio State University** · B.A. Physics · GPA 3.84
+**The Ohio State University** · B.A. Physics · 2021 · GPA 3.84
 
 ## Public Work
 

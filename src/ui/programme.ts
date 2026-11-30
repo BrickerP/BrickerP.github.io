@@ -254,10 +254,14 @@ export function reelsBody(profile: Profile, tag: HeadingTag, wideWidth: number):
 }
 
 export function stubMarkup(profile: Profile): string {
-  const actions = profile.primaryActions.map(
-    (action) =>
-      `<a href="${escapeHtml(action.href)}"${externalAttrs(action.href)}><span class="about-action-label">${escapeHtml(action.label)}</span><span class="about-action-note" aria-hidden="true">${escapeHtml(action.note)} ↗</span></a>`,
-  );
+  const actions = profile.primaryActions.map((action) => {
+    const restricted = action.id === 'linkedin';
+    const noteHidden = restricted ? '' : ' aria-hidden="true"';
+    const title = restricted
+      ? ' title="Currently restricted, please use the hire page or email"'
+      : '';
+    return `<a href="${escapeHtml(action.href)}"${externalAttrs(action.href)}${title}><span class="about-action-label">${escapeHtml(action.label)}</span><span class="about-action-note"${noteHidden}>${escapeHtml(action.note)} ↗</span></a>`;
+  });
   return `<nav class="about-primary-actions" aria-label="Primary contact links"><span class="about-admit" aria-hidden="true">Admit one</span>${actions.join('')}</nav>`;
 }
 
