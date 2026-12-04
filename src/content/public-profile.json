@@ -36,7 +36,7 @@
   "primaryActions": [
     { "id": "email", "label": "Email", "note": "Write", "href": "mailto:yplmicro@gmail.com" },
     { "id": "resume", "label": "Resume", "note": "PDF", "href": "/resume.pdf" },
-    { "id": "linkedin", "label": "LinkedIn", "note": "Restricted", "href": "https://www.linkedin.com/in/yupeng-lu-845a0b411" },
+    { "id": "linkedin", "label": "LinkedIn", "note": "Profile", "href": "https://www.linkedin.com/in/yupeng-lu-41b269454/" },
     { "id": "github", "label": "GitHub", "note": "BrickerP", "href": "https://github.com/BrickerP" }
   ],
   "identity": {

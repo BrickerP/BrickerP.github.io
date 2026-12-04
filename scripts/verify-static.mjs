@@ -197,7 +197,7 @@ for (const fact of [
   'San Francisco Bay Area',
   'US Permanent Resident',
   'yplmicro@gmail.com',
-  'currently restricted, please use this page or email',
+  'LinkedIn',
   'Boston University',
   'Jan 2023',
   'The Ohio State University',
@@ -636,7 +636,7 @@ assert.match(rootHtml, /<a\b[^>]*class=["']nav__cta["'][^>]*href=["']\/hire\/["'
 assert.match(rootHtml, /<a\b[^>]*class=["']btn["'][^>]*href=["']\/hire\/["']/i, 'index.html: the hero Contact link must open /hire/');
 assert.match(rootHtml, /full-time/i, 'index.html: availability must include full-time');
 assert.doesNotMatch(rootHtml, /Open to part-time \/ contract/, 'index.html: availability must not be part-time only');
-assert.match(rootHtml, /currently restricted, please use/i, 'index.html: LinkedIn must be marked restricted');
+assert.ok(rootHtml.includes('href="https://www.linkedin.com/in/yupeng-lu-41b269454/"'), 'homepage must link to the current LinkedIn profile');
 assert.doesNotMatch(rootHtml, /open-ledger|ledger-mcp/, 'index.html: the retired ledger Workers must not be linked from the homepage');
 assert.match(
   rootHtml,
