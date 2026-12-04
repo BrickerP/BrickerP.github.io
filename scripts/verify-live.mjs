@@ -190,7 +190,7 @@ async function verifyAttempt() {
   assert.doesNotMatch(hireHtml, /location\.replace\(/, '/hire/: must not script-redirect');
   assert.doesNotMatch(hireHtml, /noindex/i, '/hire/: must be indexable');
   assert.match(hireHtml, /US Permanent Resident/, '/hire/: must state work authorization');
-  assert.match(hireHtml, /currently restricted, please use this page or email/, '/hire/: LinkedIn must be marked restricted');
+  assert.ok(hireHtml.includes('href="https://www.linkedin.com/in/yupeng-lu-41b269454/"'), 'live hiring page must link to the current LinkedIn profile');
   assert.doesNotMatch(hireHtml, /tel:/i, '/hire/: must not publish a phone number');
   assertPage(aboutHtml, '/about/', `${EXPECTED_ORIGIN}/about/`, undefined);
   assert.equal(meta(aboutHtml, 'property', 'og:image'), `${EXPECTED_ORIGIN}/profile-preview.png`, '/about/: wrong social preview');

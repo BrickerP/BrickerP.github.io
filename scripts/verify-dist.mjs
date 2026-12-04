@@ -76,7 +76,7 @@ assert.doesNotMatch(hire, /noindex/i, 'dist hire must be indexable');
 assert.doesNotMatch(hire, /http-equiv=["']refresh["']/i, 'dist hire must not redirect');
 assert.doesNotMatch(hire, /location\.replace\(/, 'dist hire must not script-redirect');
 assert.match(hire, /US Permanent Resident/, 'dist hire must state work authorization');
-assert.match(hire, /currently restricted, please use this page or email/, 'dist hire must mark LinkedIn restricted');
+assert.ok(hire.includes('href="https://www.linkedin.com/in/yupeng-lu-41b269454/"'), 'built hiring page must link to the current LinkedIn profile');
 assert.doesNotMatch(hire, /tel:/i, 'dist hire must not publish a phone number');
 assert.match(home, /href=["']\/hire\/["']/i, 'dist landing must link the recruiter page');
 
