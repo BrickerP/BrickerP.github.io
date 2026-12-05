@@ -9,7 +9,7 @@ export const FULL_RESUME = {
   lang: 'en-US',
   title: 'Yupeng Lu - AI Agent & Backend Engineer',
   pages: 2,
-  sha256: 'c8484abf6b441900e02886159e43480ba659c90f2e1a344d8c19fb2759eb5248',
+  sha256: '5f598f110c574cdf7d5debf540f5cc775ef4050626851634ca74a7c89f64d01b',
 };
 export const ONE_PAGE_RESUME = {
   id: 'one-page',
@@ -18,7 +18,7 @@ export const ONE_PAGE_RESUME = {
   lang: 'en-US',
   title: 'Yupeng Lu - AI Agent & Backend Engineer',
   pages: 1,
-  sha256: '5c96dd457dc1d0206f73007d3f055adf17a1f8bad07f7549f1c0b39cd998012d',
+  sha256: '0c70c085ce9a6762ccb79b1ed1c1556c3157dbba4b957961e94316b819be3e7b',
 };
 export const ZH_RESUME = {
   id: 'zh',
@@ -27,7 +27,7 @@ export const ZH_RESUME = {
   lang: 'zh-CN',
   title: 'Yupeng Lu - AI Agent & Backend Engineer - Chinese resume',
   pages: 1,
-  sha256: 'f392ab3acb557f5310c162122a19bd334f8c2c7a68c9c3c2b2b5aca4a123d166',
+  sha256: '6f9e8d8b516c7593458d553b9cc4ac4a9590670a61b73782cdb03b2cfa4ca607',
 };
 export const RESUME_VARIANTS = [FULL_RESUME, ONE_PAGE_RESUME, ZH_RESUME];
 
