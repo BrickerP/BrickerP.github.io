@@ -162,12 +162,13 @@ async function verifyAttempt() {
   const nestedPath = '/poe2/guides/classes-explained.html';
   const nestedTarget = `${EXPECTED_ORIGIN}/poe2-build-lab/guides/classes-explained.html`;
   const deployedFiles = await verifyDistParity();
-  const [rootHtml, aboutHtml, beijingHtml, nestedHtml, architectureHtml, hireHtml, socialPreview, profilePreview, resumes] = await Promise.all([
+  const [rootHtml, aboutHtml, beijingHtml, nestedHtml, architectureHtml, leanSheetHtml, hireHtml, socialPreview, profilePreview, resumes] = await Promise.all([
     fetchHtml('/'),
     fetchHtml('/about/'),
     fetchHtml('/beijing-loop/'),
     fetchHtml(nestedPath),
     fetchHtml('/work/quant/architecture/'),
+    fetchHtml('/work/lean-ledger/'),
     fetchHtml('/hire/'),
     fetchBytes('/social-preview.png', /^image\/png\b/i),
     fetchBytes('/profile-preview.png', /^image\/png\b/i),
@@ -202,6 +203,9 @@ async function verifyAttempt() {
   assertPage(architectureHtml, '/work/quant/architecture/', `${EXPECTED_ORIGIN}/work/quant/architecture/`, undefined);
   assert.match(architectureHtml, /quant-trading\/blob\/develop\/docs\/architecture\/README\.md/, '/work/quant/architecture/: source README missing');
   assert.match(architectureHtml, /id=["']fig-01["'][\s\S]*id=["']fig-06["']/, '/work/quant/architecture/: Fig.01–Fig.06 missing');
+  assertPage(leanSheetHtml, '/work/lean-ledger/', `${EXPECTED_ORIGIN}/work/lean-ledger/`, undefined);
+  assert.equal(meta(leanSheetHtml, 'property', 'og:image'), `${EXPECTED_ORIGIN}/work/lean-ledger/og.png`, '/work/lean-ledger/: wrong social preview');
+  assert.match(leanSheetHtml, /3901d7e/, '/work/lean-ledger/: cutover commit receipt missing');
 
   for (const [file, bytes] of [
     ['social-preview.png', socialPreview],

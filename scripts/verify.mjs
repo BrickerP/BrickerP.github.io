@@ -1899,6 +1899,7 @@ for (const aboutViewport of [
       'https://github.com/cookiy-ai/cookiy-cli',
       'https://github.com/cookiy-ai/user-research-skill',
       'https://brickerp.github.io/work/quant/',
+      'https://brickerp.github.io/work/lean-ledger/',
       'https://d2c9pzwpavuktk.cloudfront.net/',
       'https://github.com/BrickerP/fed-pulse',
     ],

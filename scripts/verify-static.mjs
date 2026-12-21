@@ -138,6 +138,7 @@ const filmHtml = await text('beijing-loop/index.html');
 const aboutHtml = await text('public/about/index.html');
 const sheetHtml = await text('public/work/quant/index.html');
 const architectureHtml = await text('public/work/quant/architecture/index.html');
+const leanSheetHtml = await text('public/work/lean-ledger/index.html');
 const hireHtml = await text('public/hire/index.html');
 const profileLoopCard = await text('public/profile-loop-card.svg');
 const controlsSource = await text('src/ui/controls.ts');
@@ -155,6 +156,7 @@ assertPageMetadata(filmHtml, 'beijing-loop/index.html', `${SITE_ORIGIN}/beijing-
 assertPageMetadata(aboutHtml, 'public/about/index.html', `${SITE_ORIGIN}/about/`, 'profile-preview.png');
 assertPageMetadata(sheetHtml, 'public/work/quant/index.html', `${SITE_ORIGIN}/work/quant/`, 'profile-preview.png');
 assertPageMetadata(architectureHtml, 'public/work/quant/architecture/index.html', `${SITE_ORIGIN}/work/quant/architecture/`, 'profile-preview.png');
+assertPageMetadata(leanSheetHtml, 'public/work/lean-ledger/index.html', `${SITE_ORIGIN}/work/lean-ledger/`, 'work/lean-ledger/og.png');
 
 // One positioning line, verbatim, on every public surface that introduces the author.
 const POSITIONING = publicProfile.summary;
@@ -665,6 +667,11 @@ assert.match(
   new RegExp(`href="${escapeRegExp(COMPUTE_LEDGER_SOURCE)}"`),
   'index.html: The Compute Ledger card must link its source and methodology',
 );
+assert.match(
+  computeLedgerCard,
+  /<a\b[^>]*href=["']\/work\/lean-ledger\/["']/,
+  'index.html: The Compute Ledger card must link Technical sheet № 02',
+);
 
 // Fig. 2: a seeded random process with a stop rule, measured over 999
 // futures — canvases for the drawing, the numbers printed from the sim,
@@ -752,12 +759,31 @@ for (const [id, file, shortsha] of eraFigures) {
   assert.equal(png.readUInt32BE(20), 1360, `${file} height must be 1360px`);
 }
 
+// Technical sheet № 02: Lean 4 verified accounting core.
+assert.equal(linkHref(leanSheetHtml, 'icon'), rootFavicon, 'work/lean-ledger: favicon must match the site identity');
+assert.match(leanSheetHtml, /<a\b[^>]*href=["']\/about\/["']/i, 'work/lean-ledger: must link back to the full programme');
+assert.match(leanSheetHtml, /<a\b[^>]*href=["']\/hire\/["']/i, 'work/lean-ledger: must reach /hire/');
+assert.match(leanSheetHtml, /<a\b[^>]*href=["']\/work\/quant\/["']/i, 'work/lean-ledger: must link Technical sheet № 01');
+assert.match(leanSheetHtml, /id=["']method-heading["']/, 'work/lean-ledger: the measured section needs its method box');
+const leanSheetData = jsonLd(leanSheetHtml, 'public/work/lean-ledger/index.html');
+const leanSheet = leanSheetData.find((item) => item['@type'] === 'TechArticle');
+assert.equal(leanSheet?.author?.['@id'], profile.mainEntity['@id'], 'work/lean-ledger: TechArticle author must be the About Person');
+assert.equal(leanSheet?.citation, COMPUTE_LEDGER_SOURCE, 'work/lean-ledger: citation must be the ai-usage-report repository');
+for (const fact of ['3901d7e', '$1,877.83', '21 theorems', '9.095e-13', '45 s', '0 diffs']) {
+  assert.ok(leanSheetHtml.includes(fact), `work/lean-ledger: missing recorded fact “${fact}”`);
+}
+assert.ok(
+  publicProfile.publicProof.some(({ href }) => href === `${SITE_ORIGIN}/work/lean-ledger/`),
+  'public profile: Exhibits must include Technical sheet № 02',
+);
+
 const sitemap = await text('public/sitemap.xml');
 assert.match(sitemap, /<loc>https:\/\/brickerp\.github\.io\/<\/loc>/, 'sitemap: root URL missing');
 assert.match(sitemap, /<loc>https:\/\/brickerp\.github\.io\/about\/<\/loc>/, 'sitemap: about URL missing');
 assert.match(sitemap, /<loc>https:\/\/brickerp\.github\.io\/hire\/<\/loc>/, 'sitemap: hire URL missing');
 assert.match(sitemap, /<loc>https:\/\/brickerp\.github\.io\/work\/quant\/<\/loc>/, 'sitemap: technical sheet URL missing');
 assert.match(sitemap, /<loc>https:\/\/brickerp\.github\.io\/work\/quant\/architecture\/<\/loc>/, 'sitemap: architecture hub URL missing');
+assert.match(sitemap, /<loc>https:\/\/brickerp\.github\.io\/work\/lean-ledger\/<\/loc>/, 'sitemap: Technical sheet № 02 URL missing');
 assert.match(sitemap, /<loc>https:\/\/brickerp\.github\.io\/beijing-loop\/<\/loc>/, 'sitemap: film URL missing');
 assert.doesNotMatch(sitemap, /\/poe2\//, 'sitemap: legacy PoE2 redirects must not be indexed');
 
@@ -806,7 +832,7 @@ for (const file of publicFiles.filter((entry) => entry.endsWith('.html'))) {
   await assertLocalReferences(await readFile(file, 'utf8'), relative);
 }
 
-for (const previewName of ['social-preview.png', 'profile-preview.png', 'hire/og.png']) {
+for (const previewName of ['social-preview.png', 'profile-preview.png', 'hire/og.png', 'work/lean-ledger/og.png']) {
   const preview = await readFile(path.join(ROOT, 'public', previewName)).catch(() => {
     throw new Error(`public/${previewName}: missing approved 1200×630 capture`);
   });
