@@ -99,6 +99,12 @@ assert.match(architecture, /quant-trading\/blob\/develop\/docs\/architecture\/RE
 assert.match(architecture, /href=["']fig-01-92d444f\.png["']/, 'dist architecture hub must link Fig.01');
 assert.match(architecture, /href=["']fig-06-cfa3bc9\.png["']/, 'dist architecture hub must link Fig.06');
 
+const leanSheet = await read('work/lean-ledger/index.html');
+assert.match(leanSheet, /<link\b[^>]*rel=["']canonical["'][^>]*href=["']https:\/\/brickerp\.github\.io\/work\/lean-ledger\/["']/i, 'dist lean-ledger sheet canonical');
+assert.match(leanSheet, /"@type"\s*:\s*"TechArticle"/, 'dist lean-ledger sheet TechArticle JSON-LD');
+assert.match(leanSheet, /<!-- PROGRAMME:STYLE:START -->\s*<style>/, 'dist lean-ledger sheet must inline the programme stylesheet');
+assert.match(leanSheet, /href=["']https:\/\/github\.com\/BrickerP\/ai-usage-report["']/i, 'dist lean-ledger sheet must link ai-usage-report');
+
 const redirect = await read('poe2/guides/classes-explained.html');
 assert.match(redirect, /name=["']robots["'][^>]*content=["']noindex,follow["']/i, 'nested redirect robots');
 assert.match(redirect, /rel=["']canonical["'][^>]*href=["']https:\/\/brickerp\.github\.io\/poe2-build-lab\/guides\/classes-explained\.html["']/i, 'nested redirect canonical');
@@ -107,7 +113,7 @@ assert.match(redirect, /http-equiv=["']refresh["'][^>]*content=["']0; url=https:
 assert.doesNotMatch(film, /name=["']robots["']/i, 'film page must be indexable, not a redirect stub');
 assert.doesNotMatch(film, /http-equiv=["']refresh["']/i, 'film page must not redirect');
 
-for (const image of ['social-preview.png', 'profile-preview.png', 'hire/og.png']) {
+for (const image of ['social-preview.png', 'profile-preview.png', 'hire/og.png', 'work/lean-ledger/og.png']) {
   assertPng(await readFile(path.join(DIST, image)), `dist/${image}`);
 }
 for (const variant of RESUME_VARIANTS) {
@@ -127,6 +133,8 @@ if (HTTP_ORIGIN) {
     { pathname: '/about/', type: /^text\/html\b/i, body: /profile-preview\.png/ },
     { pathname: '/work/quant/', type: /^text\/html\b/i, body: /"TechArticle"[\s\S]*Cron removed/ },
     { pathname: '/work/quant/architecture/', type: /^text\/html\b/i, body: /Fig\.01[\s\S]*fig-06-cfa3bc9\.png/ },
+    { pathname: '/work/lean-ledger/', type: /^text\/html\b/i, body: /"TechArticle"[\s\S]*3901d7e/ },
+    { pathname: '/work/lean-ledger/og.png', type: /^image\/png\b/i, png: true },
     {
       pathname: '/beijing-loop/',
       type: /^text\/html\b/i,

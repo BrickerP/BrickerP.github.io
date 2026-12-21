@@ -1,7 +1,7 @@
 {
   "name": "Yupeng Lu",
   "role": "AI agent & backend engineer",
-  "dateModified": "2026-11-30",
+  "dateModified": "2026-12-21",
   "status": "Open to full-time and contract (~20 h/week) · Bay Area anytime · Based in Beijing · US Permanent Resident",
   "summary": "AI agent & backend engineer — I build agent workflows and the backend systems that run them.",
   "experienceNote": "Baidu (MeDo) is the primary role; the Quant Trading Systems Venture is a concurrent engineering role.",
@@ -21,6 +21,11 @@
       "label": "Technical sheet № 01 — production real-time system",
       "detail": "Order path and execution-safety invariants of the live Alpaca trading system I co-run, with a measured latency regression and its method box. Strategy and P&L stay private.",
       "href": "https://brickerp.github.io/work/quant/"
+    },
+    {
+      "label": "Technical sheet № 02 — Lean 4 verified accounting core",
+      "detail": "Pure-stdlib Lean 4 core (zero Mathlib) proving 21 accounting and immutability invariants on the compiled Compute Ledger binary, with 0-diff cutover receipts and explicit TCB.",
+      "href": "https://brickerp.github.io/work/lean-ledger/"
     },
     {
       "label": "Live research dashboard",
