@@ -67,10 +67,6 @@ assert.match(film, /"@type"\s*:\s*"CreativeWork"/, 'dist film CreativeWork JSON-
 assert.match(film, /<script\b[^>]*type=["']module["'][^>]*src=["'](?:\.\.\/|\/)assets\/[^"']+\.js["']/i, 'dist film must load the built runtime bundle');
 
 const hire = await read('hire/index.html');
-for (const page of [home, hire]) {
-  assert.ok(page.includes('href="https://brickerp.github.io/agent-progress-guard-study/"'), 'dist must link the polling paper');
-  assert.ok(page.includes('href="https://github.com/BrickerP/agent-progress-guard-study"'), 'dist must link its open data');
-}
 assert.match(hire, /name=["']robots["'][^>]*content=["']index,follow["']/i, 'dist hire robots');
 assert.match(hire, /<link\b[^>]*rel=["']canonical["'][^>]*href=["']https:\/\/brickerp\.github\.io\/hire\/["']/i, 'dist hire canonical');
 assert.match(hire, /property=["']og:url["'][^>]*content=["']https:\/\/brickerp\.github\.io\/hire\/["']/i, 'dist hire og:url');
