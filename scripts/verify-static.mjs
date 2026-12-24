@@ -516,16 +516,16 @@ assert.match(rootHtml, /id=["']pendulum-burst["']/, 'index.html: the burst layer
 assert.match(rootHtml, /id=["']notebook-stamp["']/, 'index.html: the live stamp must exist');
 assert.match(rootHtml, /id=["']notebook-page["']/, 'index.html: the visit counter must exist');
 assert.match(pendulumSvg, /id=["']pendulum-burst["']/, 'index.html: the burst layer stays inside Fig. 1');
-// The reader's pen: one underlined key phrase per lab entry, six hands that
+// The reader's pen: one underlined key phrase per lab entry, seven hands that
 // must not repeat, drawn in real pixels (never a stretched viewBox), and
 // the lab entry's whole-card link must stay whole.
 const pensSource = await text('src/pens.ts');
 assert.match(pendulumSource, /from\s+['"]\.\/pens['"]/, 'src/pendulum.ts: must boot the reader\'s pen');
 const inkSpans = [...rootHtml.matchAll(/class=["']ul["'][^>]*data-ink=["'](\d+)["']/g)].map((match) => match[1]);
-assert.deepEqual(inkSpans, ['0', '1', '2', '3', '4', '5'], 'index.html: every lab entry needs its underlined phrase, in order');
+assert.deepEqual(inkSpans, ['0', '1', '2', '3', '4', '5', '6'], 'index.html: every lab entry needs its underlined phrase, in order');
 const inkSeeds = [...pensSource.matchAll(/seed:\s*(\d+)/g)].map((match) => match[1]);
-assert.equal(inkSeeds.length, 12, 'src/pens.ts: six hands, two strokes each');
-assert.equal(new Set(inkSeeds).size, 12, 'src/pens.ts: no two strokes may share a seed');
+assert.equal(inkSeeds.length, 2 * inkSpans.length, 'src/pens.ts: two strokes per entry');
+assert.equal(new Set(inkSeeds).size, inkSeeds.length, 'src/pens.ts: no two strokes may share a seed');
 assert.doesNotMatch(pensSource, /vector-effect|non-scaling-stroke/, 'src/pens.ts: pen strokes must not rely on non-scaling strokes');
 assert.match(
   rootHtml,
@@ -585,10 +585,12 @@ assert.doesNotMatch(
   'src/paper.ts: the ink mark and the K splash are retired',
 );
 
-// Contact: the status card replaced the red checks, and Exp. 07 keeps the story.
+// Contact follows the last private lab entry.
 assert.match(rootHtml, /class=["']status-card["']/, 'index.html: #contact must print the status card');
 assert.doesNotMatch(rootHtml, /class=["']contact__list["']/, 'index.html: the red checklist must be gone');
-assert.match(rootHtml, /Exp\. 07 — your project/, 'index.html: the contact title must keep the Exp. 07 story');
+assert.match(rootHtml, /Exp\. 08 — your project/, 'index.html: Contact must follow Exp. 07');
+assert.deepEqual([...rootHtml.matchAll(/Exp\. (\d\d) /g)].map((m) => m[1]),
+  ['01', '02', '03', '04', '05', '06', '07', '08'], 'index.html: keep the experiments consecutive');
 
 // The page's spine: the three floors stated once at the top, and the two
 // exhibits that carry their own entry context.
@@ -672,6 +674,16 @@ assert.match(
   /<a\b[^>]*href=["']\/work\/lean-ledger\/["']/,
   'index.html: The Compute Ledger card must link Technical sheet № 02',
 );
+
+const pollingCard = rootHtml.match(/<li class="lab lab--featured lab--study"[^>]*>[\s\S]*?<\/li>/)?.[0] ?? '';
+assert.match(pollingCard, /Exp\. 06 · preregistered study · 2026[\s\S]*9 CLI routes · 641 valid traces/);
+assert.match(pollingCard, /<h3><a href="https:\/\/brickerp\.github\.io\/agent-progress-guard-study\/">When should an agent <span class="ul" data-ink="5">stop polling\?<\/span>/);
+assert.match(pollingCard, /27\.5 pp \(75\.7% vs 48\.2%[\s\S]*80\.8%/);
+assert.deepEqual([...pollingCard.matchAll(/<dd style="--rate:([\d.]+%)">\1<\/dd>/g)].map((m) => m[1]),
+  ['80.8%', '75.7%', '64.3%', '48.2%'], 'index.html: the bars must match the B2 results');
+assert.match(pollingCard, /class="lab__go lab__go--alt" href="https:\/\/github\.com\/BrickerP\/agent-progress-guard-study"/);
+assert.match(rootHtml, /Exp\. 07 · private · Baidu MeDo[\s\S]*?data-ink="6">revenue backend[\s\S]*?<\/li>\s*<\/ol>/);
+assert.match(hireHtml, /href="https:\/\/github\.com\/BrickerP\/agent-progress-guard-study"[\s\S]*?641 valid traces[\s\S]*?href="https:\/\/brickerp\.github\.io\/agent-progress-guard-study\/"/);
 
 // Fig. 2: a seeded random process with a stop rule, measured over 999
 // futures — canvases for the drawing, the numbers printed from the sim,
