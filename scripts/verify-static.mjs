@@ -522,10 +522,10 @@ assert.match(pendulumSvg, /id=["']pendulum-burst["']/, 'index.html: the burst la
 const pensSource = await text('src/pens.ts');
 assert.match(pendulumSource, /from\s+['"]\.\/pens['"]/, 'src/pendulum.ts: must boot the reader\'s pen');
 const inkSpans = [...rootHtml.matchAll(/class=["']ul["'][^>]*data-ink=["'](\d+)["']/g)].map((match) => match[1]);
-assert.deepEqual(inkSpans, ['0', '1', '2', '3', '4', '5'], 'index.html: every lab entry needs its underlined phrase, in order');
+assert.deepEqual(inkSpans, ['0', '1', '2', '3', '4', '5', '6'], 'index.html: every lab entry needs its underlined phrase, in order');
 const inkSeeds = [...pensSource.matchAll(/seed:\s*(\d+)/g)].map((match) => match[1]);
-assert.equal(inkSeeds.length, 12, 'src/pens.ts: six hands, two strokes each');
-assert.equal(new Set(inkSeeds).size, 12, 'src/pens.ts: no two strokes may share a seed');
+assert.equal(inkSeeds.length, 2 * inkSpans.length, 'src/pens.ts: two strokes per entry');
+assert.equal(new Set(inkSeeds).size, inkSeeds.length, 'src/pens.ts: no two strokes may share a seed');
 assert.doesNotMatch(pensSource, /vector-effect|non-scaling-stroke/, 'src/pens.ts: pen strokes must not rely on non-scaling strokes');
 assert.match(
   rootHtml,
@@ -585,10 +585,12 @@ assert.doesNotMatch(
   'src/paper.ts: the ink mark and the K splash are retired',
 );
 
-// Contact: the status card replaced the red checks, and Exp. 07 keeps the story.
+// Contact follows the last private lab entry.
 assert.match(rootHtml, /class=["']status-card["']/, 'index.html: #contact must print the status card');
 assert.doesNotMatch(rootHtml, /class=["']contact__list["']/, 'index.html: the red checklist must be gone');
-assert.match(rootHtml, /Exp\. 07 — your project/, 'index.html: the contact title must keep the Exp. 07 story');
+assert.match(rootHtml, /Exp\. 08 — your project/, 'index.html: Contact must follow Exp. 07');
+assert.deepEqual([...rootHtml.matchAll(/Exp\. (\d\d) /g)].map((m) => m[1]),
+  ['01', '02', '03', '04', '05', '06', '07', '08'], 'index.html: keep the experiments consecutive');
 
 // The page's spine: the three floors stated once at the top, and the two
 // exhibits that carry their own entry context.
@@ -672,6 +674,16 @@ assert.match(
   /<a\b[^>]*href=["']\/work\/lean-ledger\/["']/,
   'index.html: The Compute Ledger card must link Technical sheet № 02',
 );
+
+const toolSenseCard = rootHtml.match(/<li class="lab lab--featured lab--study"[^>]*>[\s\S]*?<\/li>/)?.[0] ?? '';
+assert.match(toolSenseCard, /Exp\. 06 · open research · 2026[\s\S]*10 models · 6,400 real-shell sessions/);
+assert.match(toolSenseCard, /<h3><a href="https:\/\/brickerp\.github\.io\/agent-tool-sense\/">Agent <span class="ul" data-ink="5">Tool Sense<\/span>/);
+assert.match(toolSenseCard, /27\.8 pp \(84\.1% vs 56\.2%[\s\S]*\+7\.0 pp/);
+assert.deepEqual([...toolSenseCard.matchAll(/<dd style="--rate:([\d.]+%)">\1<\/dd>/g)].map((m) => m[1]),
+  ['87.2%', '77.2%', '64.9%', '51.0%'], 'index.html: the bars must match the 2026-12 bare axis rates');
+assert.match(toolSenseCard, /class="lab__go lab__go--alt" href="https:\/\/github\.com\/BrickerP\/agent-tool-sense"/);
+assert.match(rootHtml, /Exp\. 07 · private · Baidu MeDo[\s\S]*?data-ink="6">revenue backend[\s\S]*?<\/li>\s*<\/ol>/);
+assert.match(hireHtml, /href="https:\/\/github\.com\/BrickerP\/agent-tool-sense"[\s\S]*?6,400-session real-shell benchmark[\s\S]*?href="https:\/\/brickerp\.github\.io\/agent-tool-sense\/"/);
 
 // Fig. 2: a seeded random process with a stop rule, measured over 999
 // futures — canvases for the drawing, the numbers printed from the sim,
