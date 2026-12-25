@@ -176,7 +176,8 @@ html.paper-live body{background-image:none;background-color:transparent}
 .pen-note--c{transform:rotate(-3.4deg)}
 .pen-note--d{transform:rotate(-1.9deg)}
 .pen-note--e{transform:rotate(-0.5deg)}
-.pen-note--f{transform:rotate(-2.2deg)}
+.pen-note--f{transform:rotate(-1.2deg)}
+.pen-note--g{transform:rotate(-2.2deg)}
 .lab:hover .pen-note,.lab:focus-within .pen-note{opacity:.92}
 .margin-flip{position:fixed;right:calc((100vw - var(--max))/2 - 64px);top:12vh;z-index:5;pointer-events:none;transform:rotate(12deg);transform-origin:50% 96%;filter:drop-shadow(1.4px 1.8px 0 rgba(31,58,95,.17));display:none}
 .margin-flip svg{display:block;width:19px;height:87px;overflow:visible}
@@ -212,6 +213,9 @@ html.paper-live body{background-image:none;background-color:transparent}
 .lab__evidence{margin:0;min-width:0}
 .lab__evidence svg{display:block;width:100%;height:auto;overflow:visible}
 .lab__evidence figcaption{margin-top:10px;line-height:1.5}
+.study-rates{display:grid;grid-template-columns:auto minmax(32px,1fr) auto;align-items:center;gap:10px 12px;letter-spacing:0;font-variant-numeric:tabular-nums}
+.study-rates dd{grid-column:span 2;display:grid;grid-template-columns:subgrid;align-items:center;color:var(--ink)}
+.study-rates dd::before{content:"";height:6px;background:linear-gradient(to right,var(--ink) var(--rate),var(--rule) var(--rate))}
 .spark-axis{stroke:var(--rule);stroke-width:1}
 .spark-line{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .spark-dot{fill:var(--ink)}
@@ -500,12 +504,30 @@ a.lab__go:hover{color:var(--red)}
         </div>
         <span class="pen-note pen-note--e" aria-hidden="true">read the record</span>
       </li>
+      <li class="lab lab--featured lab--study" data-ruled>
+        <div class="lab__main">
+          <p class="lab__n"><span class="mono">Exp. 06 · open research · 2026</span><span class="mono">10 models · 6,400 real-shell sessions</span></p>
+          <h3><a href="https://brickerp.github.io/agent-tool-sense/">Agent <span class="ul" data-ink="5">Tool Sense</span></a></h3>
+          <p class="lab__fact">Companion to Agent Stack Index (Tool Taste × Tool Sense). Across 32 opaque CLI traps, native clean_touch spans 27.8 pp (84.1% vs 56.2%); a 4-line contract + live guard lifts hygiene +7.0 pp while process lifecycle stays flat (+1.8 pp).</p>
+          <div class="lab__links">
+            <span class="lab__go">Read the report ↗</span>
+            <a class="lab__go lab__go--alt" href="https://github.com/BrickerP/agent-tool-sense">data &amp; code ↗</a>
+          </div>
+        </div>
+        <dl class="study-rates mono" aria-label="Native bare clean_touch rate by CLI axis">
+          <dt>Recovery</dt><dd style="--rate:87.2%">87.2%</dd>
+          <dt>Precision</dt><dd style="--rate:77.2%">77.2%</dd>
+          <dt>Hygiene</dt><dd style="--rate:64.9%">64.9%</dd>
+          <dt>Process</dt><dd style="--rate:51.0%">51.0%</dd>
+        </dl>
+        <span class="pen-note pen-note--f" aria-hidden="true">taste × sense</span>
+      </li>
       <li class="lab lab--private" data-ruled>
-        <p class="lab__n"><span class="mono">Exp. 06 · private · Baidu MeDo</span><span class="mono">not public</span></p>
-        <h3>Agent platform &amp; <span class="ul" data-ink="5">revenue backend</span></h3>
+        <p class="lab__n"><span class="mono">Exp. 07 · private · Baidu MeDo</span><span class="mono">not public</span></p>
+        <h3>Agent platform &amp; <span class="ul" data-ink="6">revenue backend</span></h3>
         <p class="lab__fact"><span class="redact" role="img" aria-label="6,750,000">█,███,███</span> ledger entries reconciled in the overseas billing migration</p>
         <a class="lab__go" href="/resume.pdf">Details in the resume →</a>
-        <span class="pen-note pen-note--f" aria-hidden="true">ask me about this</span>
+        <span class="pen-note pen-note--g" aria-hidden="true">ask me about this</span>
       </li>
     </ol>
     <p class="also">Also: <a href="/about/">full programme →</a>&nbsp;· <a href="/resume.pdf">resume (PDF)</a></p>
@@ -581,7 +603,7 @@ a.lab__go:hover{color:var(--red)}
 
 <section id="contact" class="sec contact" aria-labelledby="contact-h">
   <div class="wrap">
-    <header class="sec-h"><span class="mono">§3 · Contact</span><h2 id="contact-h">Exp. 07 — your project</h2></header>
+    <header class="sec-h"><span class="mono">§3 · Contact</span><h2 id="contact-h">Exp. 08 — your project</h2></header>
     <p class="contact__sub">I work on agent tool use, streaming and real-time backends, billing systems, and the tests and operational checks that keep them reliable.</p>
     <aside class="status-card" data-ruled aria-label="Status and terms">
       <p class="mono">Status · 2026</p>
